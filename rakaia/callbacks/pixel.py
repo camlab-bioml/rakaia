@@ -2044,9 +2044,19 @@ def init_pixel_level_callbacks(dash_app, tmpdirname, authentic_id, app_config):
                        State('tour_component', 'isOpen'),
                        State('apply-mask', 'value'),
                        State('canvas_sub_tab', 'active_tab'),
+                       State('osd-query-modal', 'is_open'),
+                       State('dataset-preview', 'is_open'),
+                       State('db-config-preview', 'is_open'),
+                       State('mask-name-modal', 'is_open'),
+                       State('wsi-local-import-modal', 'is_open'),
+                       State('annotation-table', 'is_open'),
+                       State('show-clust-dist-table', 'is_open'),
+                       State('show-dge-table', 'is_open'),
+                       State('show-nhood-enrichment', 'is_open'),
                        prevent_initial_call=True)
-    def use_key_listener(prev_roi, next_roi, key_listener, n_events, cur_data_selection, cur_options,
-                         allow_arrow_change, annotating_region, active_tab, open_tour, mask_stat, viewer_tab):
+    def use_key_listener(prev_roi, next_roi, key_listener, n_events, cur_data_selection, cur_options, allow_arrow_change,
+                        annotating_region, active_tab, open_tour, mask_stat, viewer_tab, wsi_query_tab, roi_list, db_list, mask_name,
+                        wsi_import, annot_table, clust_table, dge_table, nhood_table):
         """
         Use the key event listener to trigger the following actions:
             - Use the forward and backwards buttons to click to a new ROI
@@ -2054,8 +2064,10 @@ def init_pixel_level_callbacks(dash_app, tmpdirname, authentic_id, app_config):
             - Use the arrow up button to toggle on/off the mask
             - use the arrow down key to toggle between the blend and WSI viewer tab
         """
+        # block when any modals with tables that support copy/paste or typing are open so key commands don't change ROI
         if None not in (cur_data_selection, cur_options) and not (ctx.triggered_id == 'keyboard-listener' and not allow_arrow_change) and \
-            not annotating_region and active_tab == 'pixel-analysis' and not open_tour and valid_key_trigger(ctx.triggered_id, key_listener):
+            not any((annotating_region, wsi_query_tab, roi_list, db_list, mask_name, wsi_import, annot_table, clust_table, dge_table, nhood_table)) and \
+            active_tab == 'pixel-analysis' and not open_tour and valid_key_trigger(ctx.triggered_id, key_listener):
             cur_index = cur_options.index(cur_data_selection)
             mask_change = not mask_stat if mask_toggle_trigger(ctx.triggered_id, key_listener, n_events) else dash.no_update
             viewer_change = set_viewer_tab(viewer_tab) if toggle_canvas_to_wsi_tab(ctx.triggered_id, key_listener) else dash.no_update
