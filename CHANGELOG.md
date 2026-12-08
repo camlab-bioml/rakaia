@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.34.3] - 2026-12-08
+
+### Fixed
+
+- Disable key shortcuts for mask and ROI change
+when more modals are open (hist2query, tables, etc.)
+
+
 ## [0.34.2] - 2026-11-27
 
 ### Fixed
