@@ -3,8 +3,6 @@ as an `html.Div`"""
 
 from typing import Union
 from pathlib import Path
-
-import pandas as pd
 from dash import dash_table
 import dash_uploader as du
 from dash_extensions import EventListener
@@ -27,7 +25,6 @@ from rakaia.utils.pixel import default_picker_swatches
 from rakaia.utils.region import RegionStatisticGroups
 from rakaia.plugins import PluginDescriptors
 from rakaia.register.process import WSI_FILE_EXTENSIONS
-from rakaia.register.query import TCGA_CLINICAL_METADATA_PATH
 
 def register_app_layout(config: dict, cache_dest: Union[str, Path]):
     """
