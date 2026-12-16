@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.35.0] - 2026-12-16
+
+**IMPORTANT**: requires `hist2query` 0.4.0 or later
+
+### Changed
+
+- Add `nprobe` input option for `hist2query` search
+to control the depth of FAISS searches
+
 ## [0.34.3] - 2026-12-08
 
 ### Fixed

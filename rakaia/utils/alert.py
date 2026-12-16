@@ -189,7 +189,9 @@ class ToolTips(BaseModel):
                                         "Otherwise, provide a host URL and leave the port empty.",
                       "nhood-val": "Set the radius or number of neighbours for enrichment analysis. # neighbours is used for "
                                    "data in a grid-like formation, such as Visium spot and HD; all others use spatial radius. Values between "
-                                   "5-50 are recommended. Larger values are likely to be slower."}
+                                   "5-50 are recommended. Larger values are likely to be slower.",
+                      "nprobe-wsi-query": "Increasing nprobe performs a deeper FAISS search to return more results, but is slower "
+                                          "and could return more false positives. 1-5 is a suitable range for most cases (1 recommended)."}
 
 HF_MODEL_LINKS = {"UNI2": "https://huggingface.co/MahmoodLab/UNI2-h",
                   "Prism2": "https://huggingface.co/paige-ai/Prism2"}
