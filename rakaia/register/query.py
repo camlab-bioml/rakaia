@@ -145,6 +145,7 @@ def tcga_uni_request(crop: Union[np.ndarray, np.array, None]=None,
                             api_port: int=7000,
                             k_search: int=10,
                             return_url: bool=True,
+                            nprobe: int=1,
                             endpoint: str="search",
                             return_processed: bool=True):
     """
@@ -153,7 +154,7 @@ def tcga_uni_request(crop: Union[np.ndarray, np.array, None]=None,
     if crop is not None:
         response = requests.post(f"{set_query_host(api_host, api_port)}/{endpoint}",
                                  files={"patch": ("patch.npz", serialize_crop(crop.astype(np.uint8)))},
-                                 data={"k": k_search, "url": return_url}, timeout=300)
+                                 data={"k": k_search, "url": return_url, "nprobe": nprobe}, timeout=300)
         resp = handle_request_error(response)
         return tcga_resp_to_table(resp) if return_processed else resp
     return None

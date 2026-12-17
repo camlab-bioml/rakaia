@@ -2410,8 +2410,9 @@ def init_pixel_level_callbacks(dash_app, tmpdirname, authentic_id, app_config):
         State('coregister_hash', 'data'),
         State('hist2query-k', 'value'),
         Input('hist2query-group', 'value'),
-        State('hist2query-tile-number', 'value'))
-    def hist2query_tcga_uni2_similarity(run_query, osd_bounds, hist_host, hist_port, reg_select, cur_hash, k_search, group_cols, tile_number):
+        State('hist2query-tile-number', 'value'),
+        State('hist2query-nprobe', 'value'))
+    def hist2query_tcga_uni2_similarity(run_query, osd_bounds, hist_host, hist_port, reg_select, cur_hash, k_search, group_cols, tile_number, nprobe):
         """
         Query a WSI patch (based on zoom) to hist2query TCGA UNI2 similarity
         """
@@ -2423,7 +2424,7 @@ def init_pixel_level_callbacks(dash_app, tmpdirname, authentic_id, app_config):
                 # if the tile number is not specified, use the full res image
                 crop = wsi_crop(cur_hash[reg_select], list(map(int, re.findall(r"-?\d+", osd_bounds))), (tile_number is not None),
                                 (224 * int(tile_number if tile_number is not None else 0)))
-                results = tcga_uni_request(crop, hist_host, hist_port, k_search, True)
+                results = tcga_uni_request(crop, hist_host, hist_port, k_search, True, nprobe)
                 return results, format_col_ag_groupings(group_cols), hist2query_pie_chart(results), dash.no_update, dash.no_update, hist2query_tissue_list(results)
             # on error, both the ag grid rowdata and column defs must be empty and matched to avoid JS error
             return [], [], fully_blank_px_fig(), dash.no_update, dash.no_update, []
